@@ -1,6 +1,6 @@
 ---
 name: release
-description: Publicar una versión de @erseco/autofirma-client. Comprueba que tag, package.json y el pin coinciden antes de etiquetar, deja el tag en manos de una persona, y verifica que el paquete llegó a npm, a GitHub Packages y a Releases con el mismo tarball verificado. Úsala al preparar o seguir una publicación.
+description: Publicar una versión de @erseco/autofirma-client. Comprueba que tag, package.json y el pin coinciden antes de etiquetar, deja el tag en manos de una persona, y verifica que el paquete llegó a npm y a Releases con el mismo tarball verificado. Úsala al preparar o seguir una publicación.
 ---
 
 # Skill: publicar una versión
@@ -54,11 +54,10 @@ git push origin v<versión>
 
 ## 5. Seguir el workflow
 
-`publish.yml` publica **el mismo tarball verificado** en tres destinos, en este orden:
+`publish.yml` publica **el mismo tarball verificado** en dos destinos, en este orden:
 
-1. **GitHub Packages** — se autentica con el token del propio workflow, así que no depende de nada configurado fuera.
-2. **npm** — usa Trusted Publishing con OIDC. Exige tener registrado `publish.yml` como publicador de confianza del paquete; si no, falla con un 404 al hacer `PUT` sobre el registro.
-3. **GitHub Releases** — adjunta el tarball con notas generadas.
+1. **npm** — usa Trusted Publishing con OIDC. Exige tener registrado `publish.yml` como publicador de confianza del paquete; si no, falla con un 404 al hacer `PUT` sobre el registro.
+2. **GitHub Releases** — adjunta el tarball con notas generadas.
 
 ```bash
 gh run watch --exit-status
@@ -76,6 +75,6 @@ gh release view v<versión>
 
 ## 7. Si algo falla
 
-- **Falla npm y GitHub Packages ya publicó**: es recuperable, porque el orden está pensado así. Arregla la causa y vuelve a lanzar el workflow; el número de versión sigue libre en npm.
+- **Falla la publicación en npm**: no se ha publicado nada. Arregla la causa y vuelve a lanzar el workflow; el número de versión sigue libre.
 - **Falla después de publicar en npm**: el número está quemado. No se reutiliza: se corrige y se publica el siguiente.
 - **No modifiques una release ya publicada.** Lo dice `AGENTS.md`.
