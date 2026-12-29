@@ -34,7 +34,7 @@ Instala el paquete desde el [registro público de npm](https://www.npmjs.com/pac
 npm install @erseco/autofirma-client
 ```
 
-No necesitas clonar el repositorio ni configurar GitHub Packages.
+No necesitas clonar el repositorio.
 
 El paquete incluye una copia fijada y verificada por hash de `autoscript.js`
 en `vendor/autoscript.js`; no hace falta descargarla aparte. Ese fichero no es
@@ -337,11 +337,6 @@ preversión ordena por debajo de su versión, de modo que sobre el patch actual
 ocuparía el hueco de la que está por salir. Los rangos habituales, como
 `^1.9.3`, no resuelven preversiones: quien quiera la canary tiene que pedirla
 expresamente.
-
-GitHub Packages no admite Trusted Publishing, así que su publicación utiliza
-el `GITHUB_TOKEN` efímero del workflow y requiere `packages: write`. Para
-instalar el paquete, utiliza el registro público de npm como se indica en
-[Instalación](#instalación), sin autenticación de GitHub Packages.
 
 ## Documentación
 
