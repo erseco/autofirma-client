@@ -294,7 +294,7 @@ desarrollador o privilegios de administrador para crear enlaces simbólicos.
 
 `prepare` construye el wrapper e incluye el AutoScript fijado también al instalar
 desde un commit Git. El comando `vendor` compila su script con el `tsup` ya
-instalado antes de ejecutarlo, por lo que funciona también con Node 20 y no
+instalado antes de ejecutarlo, por lo que funciona también con Node 22 y no
 necesita borrado nativo de tipos. La carpeta temporal `.vendor-script/` se ignora.
 
 Los objetivos rápidos son:

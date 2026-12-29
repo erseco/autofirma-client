@@ -2,7 +2,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 // El comando vendor compila este script con tsup antes de ejecutarlo, también
-// en Node 20. La extensión literal permite además ejecutarlo en Node reciente.
+// en Node 22. La extensión literal permite además ejecutarlo en Node reciente.
 import { parseAutoscriptConstants, sha256Hex } from "./upstream.ts";
 
 export interface UpstreamLock {
