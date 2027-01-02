@@ -91,8 +91,11 @@ serialización de parámetros.
 
 ## Skills
 
-Los procedimientos recurrentes viven como skills en `.agents/skills/`, que es la
-ruta que leen Codex y Grok Build. Claude Code y GitHub Copilot buscan en sitios
+Los procedimientos recurrentes viven como skills. Antes de envolver una
+operación de AutoScript, adoptar un pin nuevo, publicar o depurar la demo, usa
+la skill correspondiente en vez de improvisar el procedimiento.
+
+Están en `.agents/skills/`, que es la ruta que leen Codex y Grok Build. Claude Code y GitHub Copilot buscan en sitios
 distintos, así que `.claude/skills/` y `.github/skills/` contienen **enlaces
 simbólicos** a esos mismos directorios, no copias:
 
